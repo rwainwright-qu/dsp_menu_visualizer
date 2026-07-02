@@ -1,0 +1,13 @@
+{
+  "name": "drive-cors-proxy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CORS proxy for Google Drive links, used by the DSP menu preview app",
+  "main": "drive_proxy_server.js",
+  "scripts": {
+    "start": "node drive_proxy_server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

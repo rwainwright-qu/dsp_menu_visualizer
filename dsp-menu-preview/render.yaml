@@ -1,0 +1,18 @@
+services:
+  # Static site — the menu preview app itself.
+  - type: web
+    name: dsp-menu-preview
+    runtime: static
+    buildCommand: "true"
+    staticPublishPath: ./app
+
+  # Web service — CORS proxy needed only if you want to load menu/CSV files
+  # from Google Drive URLs. Skip this service if you'll only use direct file
+  # URLs (S3, a public file host, etc.) that already send CORS headers.
+  - type: web
+    name: dsp-menu-preview-proxy
+    runtime: node
+    plan: free
+    rootDir: proxy
+    buildCommand: npm install
+    startCommand: npm start
